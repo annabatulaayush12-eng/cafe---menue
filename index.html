@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRNK Lab Moodbidri | Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#1d1a16;font:17px/1.5 "DM Sans",Arial,sans-serif}
+.wrap{max-width:960px;margin:auto;padding:0 20px}
+header{background:#f8dc7a;padding:36px 0 30px}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05;margin:0}
+h1{font-size:clamp(56px,16vw,120px)}
+h2{font-size:34px;margin:32px 0 16px}
+header p{margin:10px 0 0}
+.search{position:sticky;top:0;z-index:2;background:#fffaf0;border-bottom:1px solid #ddd2bb;padding:12px 0}
+input{width:100%;height:48px;padding:0 14px;font:inherit;border:1px solid #81755f;border-radius:6px;background:#fff}
+#photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:22px 14px}
+@media(min-width:700px){#photos{grid-template-columns:repeat(3,1fr)}}
+#photos img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;background:#eadfc8}
+.row{display:flex;justify-content:space-between;gap:12px}
+#photos .row{padding-top:8px;line-height:1.3}
+#list{columns:2 300px;column-gap:48px}
+#list .row{break-inside:avoid;padding:12px 0;border-bottom:1px solid #ddd2bb}
+b{white-space:nowrap}
+footer{background:#1d1a16;color:#fff;padding:26px 0;margin-top:48px;font-size:15px}
+footer p{margin:0 0 8px}
+footer a{color:#f8dc7a}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>DRNK Lab</h1><p>Vidyagiri, Moodbidri</p></div></header>
+<div class="search"><div class="wrap"><input id="q" type="search" placeholder="Search drinks" aria-label="Search drinks"></div></div>
+<main class="wrap">
+<h2>Killer Drnk</h2>
+<div id="photos"></div>
+<h2 id="more">More drinks</h2>
+<div id="list"></div>
+<p id="none" hidden>No drinks found. Try another name.</p>
+</main>
+<footer><div class="wrap">
+<p>Shops G3 and G4, Vishal Trade Centre, Vidyagiri, Moodbidri</p>
+<p>Have an allergy? Please ask the staff before ordering.</p>
+<p>Sample menu. Photos are for illustration and do not show this café's drinks.</p>
+<p>Photos from Wikimedia Commons: Swathi sri srinivasa raghavan, rawpixel.com, Andy Li, Elakkiya Loganayaki (CC0). Banana Strawberry: <a href="https://commons.wikimedia.org/wiki/File:Strawberry_and_banana_milkshake,_May_2005.jpg">Dicemanic</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped.</p>
+</div></footer>
+<script>
+const W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
+// name, price, photo (optional)
+const drinks = [
+["Killer Kiwi",140,W+"0/0c/Kiwi_Smoothie.jpg/500px-Kiwi_Smoothie.jpg"],
+["Chocolate",140,W+"e/e7/Chocolate_milk_shake_-_The_Bystander_Cafe.jpg/500px-Chocolate_milk_shake_-_The_Bystander_Cafe.jpg"],
+["Banana Strawberry",130,W+"2/23/Strawberry_and_banana_milkshake%2C_May_2005.jpg/500px-Strawberry_and_banana_milkshake%2C_May_2005.jpg"],
+["Mango Alphonso","Seasonal",W+"3/33/Mango_milkshake.jpg/500px-Mango_milkshake.jpg"],
+["I Love Oreo",140,W+"c/c3/Oreo_milkshake_-_Creperie_Doux_Sourire_2025-05-03.jpg/500px-Oreo_milkshake_-_Creperie_Doux_Sourire_2025-05-03.jpg"],
+["Chocolate Chip",150,W+"8/87/GLASS_OF_HAPPINESS.jpg/500px-GLASS_OF_HAPPINESS.jpg"],
+["Poppy Cooler",110],["5 Star",130],["Bubble Gum",140],["Kitkat",140],
+["Criminal Peanut",140],["Nutty Shake",140],["Notorious VIP",140],["Snickers",140],
+["Popcorn",140],["You Name It",140],["Dunken Dates",140],["Choco Charlie",140],
+["Viva La Shake",140],["Speed Ferrero",140],["Grape Vanilla",140],["Banana Horlicks",140],
+["Galaxy Bisccoff",150],["Popcorn",150]
+];
+const $ = id => document.getElementById(id);
+const row = d => `<div class="row"><span>${d[0]}</span><b>${typeof d[1] === "number" ? "₹" + d[1] : d[1]}</b></div>`;
+function show(){
+  const q = $("q").value.trim().toLowerCase();
+  const found = drinks.filter(d => d[0].toLowerCase().includes(q));
+  const pics = found.filter(d => d[2]), rest = found.filter(d => !d[2]);
+  $("photos").innerHTML = pics.map(d => `<div><img src="${d[2]}" alt="${d[0]}">${row(d)}</div>`).join("");
+  $("list").innerHTML = rest.map(row).join("");
+  $("more").hidden = !rest.length;
+  $("none").hidden = found.length > 0;
+}
+$("q").oninput = show;
+show();
+</script>
+</body>
+</html>
